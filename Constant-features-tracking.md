@@ -8,4 +8,4 @@ The splitter keeps an ordered list of features, with the first ones being consta
 
 ### In Best First fashion
 
-The splitter simply forgets about n_constant_features
+The splitter simply forgets about n_constant_features. This is what we'll do. Otherwise we would need to store an array of constant features for every exposed node of the tree under construction.
