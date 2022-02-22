@@ -29,3 +29,8 @@ I'm going to try going back to one mutex instead of an array, or also lock the n
 That's not it.
 
 I can see another problem: the whole mutex array thing implies neighbour (by index) leaves are adjacent in memory, which is not the case.
+
+## Result 2
+
+Yep, that solved the disappearing value issue.
+We're still not fully consistent however, more to come.
