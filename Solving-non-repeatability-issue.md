@@ -18,8 +18,8 @@ And the feature #2 at index 109 is a duplicate of another value, instead of its 
 
 ## Hypothesis
 
-This has to do with mutex handling. When a commit operation is too short, it takes a mutex to prevent concurrency with neighbouring mutexes. However what happens if a short commit is right next to an aligned commit ? The short commit drops a mutex but the aligned commit doesn't check for it.
+This has to do with mutex handling. When a commit operation is too short, it takes a mutex to prevent concurrency with neighbouring commits. But the mutex array doesn't prevent that ?!
 
 ## Solution
 
-I'm going to try a mutex_trylock so that an aligned commit doesn't take a mutex if it doesn't need to, but will respect it if it's present.
+I'm going to try going back to one mutex instead of an array.
