@@ -18,8 +18,8 @@ And the feature #2 at index 109 is a duplicate of another value, instead of its 
 
 ## Hypothesis
 
-This has to do with mutex handling. When a commit operation is too short, it takes a mutex to prevent concurrency with neighbouring commits. But the mutex array doesn't prevent that ?!
+This has to do with mutex handling. When a commit operation is too short, it takes a mutex to prevent concurrency with neighbouring commits. But the mutex array doesn't prevent that in case two short commits are side by side.
 
 ## Solution
 
-I'm going to try going back to one mutex instead of an array.
+I'm going to try going back to one mutex instead of an array, or also lock the neighbouring indices.
