@@ -23,3 +23,9 @@ This has to do with mutex handling. When a commit operation is too short, it tak
 ## Solution
 
 I'm going to try going back to one mutex instead of an array, or also lock the neighbouring indices.
+
+## Result
+
+That's not it.
+
+I can see another problem: the whole mutex array thing implies neighbour (by index) leaves are adjacent in memory, which is not the case.
